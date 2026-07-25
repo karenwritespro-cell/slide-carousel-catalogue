@@ -295,6 +295,10 @@ footer.end strong{color:var(--ink)}
 .v24 .sub{color:#948c7d}
 .v24 .foot{font-family:var(--shell);color:#5c564b;position:absolute;left:6.4cqw;bottom:5cqw}
 
+/* hairlines and bars are flex items: without this the column shrinks them to nothing
+   in smaller frames, which silently drops the accent rule from the design */
+.v2 .rule,.v9 .topline,.v15 .accentbar,.v24 .hair,.v6 .dots{flex:none}
+
 /* card-based looks must fill the taller 4:5 frame instead of floating inside it */
 .carousel .v4 .card,.carousel .v5 .glass,.carousel .v6 .card,
 .carousel .v13 .card,.carousel .v17 .box,.carousel .v23 .in{
