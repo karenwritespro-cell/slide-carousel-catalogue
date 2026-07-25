@@ -1,0 +1,428 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide &amp; Carousel Catalogue</title><style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#14171a;--muted:#68717d;--line:#e4e8ed;--bg:#f5f6f8;
+  --shell:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--shell);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px 96px}
+
+nav.bar{position:sticky;top:0;z-index:50;background:rgba(245,246,248,.88);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);margin:0 -28px 0;padding:13px 28px;display:flex;gap:22px;
+  align-items:center;flex-wrap:wrap}
+nav.bar b{font-size:14px;letter-spacing:-.01em}
+nav.bar a{font-size:13.5px;color:var(--muted);text-decoration:none}
+nav.bar a:hover{color:var(--ink)}
+nav.bar .count{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+header.top{padding:52px 0 34px;border-bottom:1px solid var(--line);margin-bottom:40px}
+header.top h1{font-size:34px;letter-spacing:-.025em;font-weight:700;max-width:20ch}
+header.top p{color:var(--muted);margin-top:12px;max-width:74ch;font-size:15.5px}
+.how{margin-top:20px;font-size:14.5px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:15px 18px;max-width:74ch}
+.how b{display:block;margin-bottom:4px}
+
+h2.part{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  font-weight:650;margin:64px 0 6px;padding-top:14px}
+h2.part:first-of-type{margin-top:8px}
+p.partnote{color:var(--muted);font-size:15px;max-width:76ch;margin-bottom:30px}
+
+.style{margin:0 0 44px;scroll-margin-top:64px}
+.shead{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;margin-bottom:3px}
+.num{font-variant-numeric:tabular-nums;font-weight:700;font-size:12px;color:#fff;background:var(--ink);
+  border-radius:5px;padding:3px 7px;letter-spacing:.03em}
+.shead h3{font-size:18.5px;font-weight:650;letter-spacing:-.015em}
+.style p.note{color:var(--muted);font-size:14px;margin-bottom:14px;max-width:80ch}
+
+.pair{display:grid;grid-template-columns:minmax(0,16fr) minmax(0,7.6fr);gap:18px;align-items:start}
+@media (max-width:860px){.pair{grid-template-columns:1fr;max-width:640px}}
+figure{margin:0}
+figcaption{font-size:11.5px;color:var(--muted);margin-top:7px;letter-spacing:.03em}
+.frame{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;
+  box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 22px rgba(16,24,40,.055)}
+.slide{aspect-ratio:16/9}
+.carousel{aspect-ratio:4/5}
+.canvas{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;
+  container-type:inline-size;position:relative;overflow:hidden}
+
+.eyebrow{font-size:2.6cqw;letter-spacing:.17em;text-transform:uppercase;font-weight:600}
+.h{font-size:8.2cqw;line-height:1.03;letter-spacing:-.03em;font-weight:800}
+.sub{font-size:3.05cqw;line-height:1.38}
+.foot{font-size:2.3cqw;letter-spacing:.05em}
+.carousel .eyebrow{font-size:4.3cqw}
+.carousel .h{font-size:12.2cqw}
+.carousel .sub{font-size:4.9cqw}
+.carousel .foot{font-size:3.9cqw}
+
+/* layout + carousel-format catalogues */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:1000px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:660px){.grid3{grid-template-columns:1fr}}
+.grid5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:1000px){.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:660px){.grid5{grid-template-columns:1fr;max-width:420px}}
+.item h4{font-size:13.5px;font-weight:600;margin-top:8px}
+.item p{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+
+footer.end{border-top:1px solid var(--line);margin-top:56px;padding-top:26px;color:var(--muted);
+  font-size:14.5px;max-width:78ch}
+footer.end strong{color:var(--ink)}
+
+
+/* 01 Bold Mono */
+.v1{background:#050505;color:#fff;padding:7cqw;gap:3cqw}
+.v1 .eyebrow{color:#8d8d8d}.v1 .accent{color:#ffb300}
+.v1 .sub{color:#9a9a9a;max-width:82%}
+.v1 .foot{color:#4a4a4a;position:absolute;left:7cqw;bottom:5cqw}
+
+/* 02 Editorial Serif */
+.v2{background:#fbfaf7;color:#191713;padding:6.6cqw;gap:2.5cqw;font-family:Georgia,"Times New Roman",serif}
+.v2 .eyebrow{font-family:var(--shell);color:#a8442a}
+.v2 .h{font-weight:600;letter-spacing:-.022em}
+.v2 .rule{height:1px;background:#d9d3c7}
+.v2 .sub{color:#5d574c;max-width:78%}
+.v2 .foot{font-family:var(--shell);color:#9a9285;position:absolute;left:6.6cqw;bottom:5cqw}
+
+/* 03 Terminal */
+.v3{background:#0c1116;color:#d7e2ec;padding:6.4cqw;gap:2.3cqw;
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.v3 .eyebrow{color:#4ec9a5;letter-spacing:.1em}
+.v3 .h{font-weight:700;letter-spacing:-.02em}.v3 .h em{font-style:normal;color:#4ec9a5}
+.v3 .sub{color:#7d8fa1}
+.v3 .bar{display:flex;gap:1.2cqw;position:absolute;top:4.4cqw;left:6.4cqw}
+.v3 .bar i{width:1.9cqw;height:1.9cqw;border-radius:50%;background:#2a3540;display:block}
+.v3 .foot{color:#42505d;position:absolute;left:6.4cqw;bottom:4.6cqw}
+
+/* 04 Neo-Brutalist */
+.v4{background:#ffe95c;color:#0a0a0a;padding:6cqw}
+.v4 .card{background:#fff;border:.85cqw solid #0a0a0a;padding:4.4cqw;box-shadow:1.5cqw 1.5cqw 0 #0a0a0a}
+.v4 .eyebrow{background:#ff5c39;color:#fff;display:inline-block;padding:.7cqw 1.6cqw;border:.5cqw solid #0a0a0a}
+.v4 .h{font-weight:800;margin-top:2.2cqw}.v4 .sub{margin-top:1.5cqw;font-weight:500}
+
+/* 05 Gradient Glass */
+.v5{background:radial-gradient(120% 120% at 12% 8%,#3d2b8f 0%,#161033 46%,#0a0818 100%);color:#fff;padding:6.4cqw}
+.v5 .glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:3cqw;padding:5cqw}
+.v5 .eyebrow{color:#a99cf5}.v5 .h{margin-top:2cqw;font-weight:700}
+.v5 .sub{margin-top:1.7cqw;color:#bcb6d8}
+.v5 .orb{position:absolute;width:34cqw;height:34cqw;border-radius:50%;right:-8cqw;bottom:-12cqw;
+  background:radial-gradient(circle,#6d4bff88,transparent 68%)}
+
+/* 06 Soft Cards */
+.v6{background:#eef3f1;color:#1d2b28;padding:6cqw}
+.v6 .card{background:#fff;border-radius:2.6cqw;padding:4.6cqw;box-shadow:0 1cqw 3cqw rgba(29,43,40,.07)}
+.v6 .eyebrow{color:#2f8f74}
+.v6 .h{font-weight:700;margin-top:1.7cqw;letter-spacing:-.025em}
+.v6 .sub{color:#5c6b67;margin-top:1.5cqw}
+.v6 .dots{display:flex;gap:1cqw;margin-top:2.8cqw}
+.v6 .dots i{width:1.5cqw;height:1.5cqw;border-radius:50%;background:#c9d8d3;display:block}
+.v6 .dots i:first-child{background:#2f8f74;width:4.5cqw;border-radius:1cqw}
+
+/* 07 Split Block */
+.v7{flex-direction:row;background:#fff;color:#101828;padding:0}
+.v7 .left{background:#1b4dff;color:#fff;width:38%;padding:5.4cqw;display:flex;flex-direction:column;justify-content:space-between}
+.v7 .right{flex:1;padding:5.6cqw;display:flex;flex-direction:column;justify-content:center;gap:2cqw}
+.v7 .big{font-size:11cqw;font-weight:800;line-height:1;letter-spacing:-.045em}
+.v7 .sub{color:#5a6472}
+.carousel .v7 .big{font-size:16cqw}
+
+/* 08 Numbered Grid */
+.v8{background:#12100e;color:#f4f1ec;padding:6cqw;gap:2.3cqw}
+.v8 .row{display:flex;align-items:flex-start;gap:3.4cqw}
+.v8 .n{font-size:14cqw;line-height:.86;font-weight:800;color:#e8623c;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.v8 .h{font-weight:700}.v8 .sub{color:#98908a;margin-top:1.5cqw}
+.v8 .grid{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(#ffffff0d 1px,transparent 1px);background-size:100% 6cqw}
+.v8 .foot{color:#5d5550;position:absolute;left:6cqw;bottom:4.6cqw}
+
+/* 09 Swiss */
+.v9{background:#fff;color:#111;padding:6.2cqw;gap:2.2cqw;justify-content:flex-start}
+.v9 .topline{height:1.1cqw;background:#e02020;width:100%;margin-bottom:4cqw}
+.v9 .eyebrow{color:#e02020;letter-spacing:.2em}
+.v9 .h{font-weight:800;letter-spacing:-.038em;margin-top:1cqw}
+.v9 .sub{color:#5a5a5a;max-width:70%;margin-top:auto}
+.v9 .foot{color:#9a9a9a}
+
+/* 10 Blueprint */
+.v10{background:#0b2340;color:#dbeafe;padding:6.2cqw;gap:2.3cqw}
+.v10 .net{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(#7fb3ff1a 1px,transparent 1px),linear-gradient(90deg,#7fb3ff1a 1px,transparent 1px);
+  background-size:5cqw 5cqw}
+.v10 .eyebrow{color:#5fa8ff}
+.v10 .h{font-weight:700}
+.v10 .sub{color:#8fb6e0}
+.v10 .cross{position:absolute;right:5cqw;top:5cqw;width:7cqw;height:7cqw;
+  background:linear-gradient(#5fa8ff,#5fa8ff) center/100% 1px no-repeat,
+             linear-gradient(#5fa8ff,#5fa8ff) center/1px 100% no-repeat;opacity:.7}
+.v10 .foot{color:#4d7ba8;position:absolute;left:6.2cqw;bottom:4.8cqw}
+
+/* 11 Magazine */
+.v11{background:linear-gradient(160deg,#c2410c,#7c2d12 62%,#431407);color:#fff;padding:6cqw;justify-content:flex-end;gap:2.2cqw}
+.v11 .mast{position:absolute;top:5cqw;left:6cqw;right:6cqw;display:flex;justify-content:space-between;
+  align-items:baseline;border-bottom:.35cqw solid #ffffff55;padding-bottom:2cqw}
+.v11 .mast b{font-size:3.6cqw;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
+.v11 .mast span{font-size:2.4cqw;opacity:.8}
+.v11 .h{font-weight:800;text-transform:uppercase;letter-spacing:-.03em}
+.v11 .sub{color:#fddcc8;max-width:80%}
+.carousel .v11 .mast b{font-size:5.4cqw}
+.carousel .v11 .mast span{font-size:3.6cqw}
+
+/* 12 Duotone */
+.v12{background:#141a3a;color:#fff;padding:6.2cqw;gap:2.3cqw}
+.v12 .blob{position:absolute;inset:0;background:
+  radial-gradient(60% 80% at 82% 22%,#ff2e7e99,transparent 62%),
+  radial-gradient(70% 70% at 8% 90%,#00e5ff66,transparent 60%)}
+.v12 .in{position:relative;display:flex;flex-direction:column;gap:2.3cqw}
+.v12 .eyebrow{color:#ff8ab8}.v12 .h{font-weight:800}
+.v12 .sub{color:#c3c9e8}
+.v12 .foot{color:#7b83ad;position:absolute;left:6.2cqw;bottom:4.8cqw}
+
+/* 13 Paper Note */
+.v13{background:#f7f3e8;color:#2b2620;padding:6cqw}
+.v13 .tape{position:absolute;top:-1.6cqw;left:50%;transform:translateX(-50%) rotate(-2deg);
+  width:22cqw;height:4.4cqw;background:#e6d9a8cc;border:1px solid #d8c88f}
+.v13 .card{background:#fffdf6;border:1px solid #e0d7c2;padding:4.6cqw;box-shadow:0 1.4cqw 3cqw #2b26200f}
+.v13 .eyebrow{color:#b08424;font-family:Georgia,serif;font-style:italic;text-transform:none;letter-spacing:0}
+.v13 .h{font-weight:700;margin-top:1.6cqw}
+.v13 .sub{color:#6b6154;margin-top:1.5cqw}
+
+/* 14 Dark Neon */
+.v14{background:#07070c;color:#eaeaff;padding:6.4cqw;gap:2.4cqw}
+.v14 .eyebrow{color:#00ffc2}
+.v14 .h{font-weight:800;text-shadow:0 0 6cqw #00ffc255}
+.v14 .h span{color:#00ffc2}
+.v14 .sub{color:#8e8ea8}
+.v14 .glow{position:absolute;width:52cqw;height:52cqw;left:-16cqw;top:-22cqw;border-radius:50%;
+  background:radial-gradient(circle,#00ffc21f,transparent 66%)}
+.v14 .foot{color:#40405c;position:absolute;left:6.4cqw;bottom:4.8cqw}
+
+/* 15 Corporate Clean */
+.v15{background:#fff;color:#0f2544;padding:6cqw;gap:2.2cqw}
+.v15 .accentbar{width:9cqw;height:.9cqw;background:#0a66c2;border-radius:1cqw}
+.v15 .eyebrow{color:#5a6f8c}
+.v15 .h{font-weight:700;letter-spacing:-.028em}
+.v15 .sub{color:#5a6f8c;max-width:76%}
+.v15 .foot{color:#9fb0c4;position:absolute;right:6cqw;bottom:5cqw}
+
+/* 16 Retro Print */
+.v16{background:#f2e8d5;color:#20201e;padding:6cqw;gap:2.2cqw}
+.v16 .dotfield{position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(#c8543a33 1.1px,transparent 1.1px);background-size:2.6cqw 2.6cqw}
+.v16 .eyebrow{color:#c8543a;letter-spacing:.24em}
+.v16 .h{font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
+.v16 .sub{color:#5c574c}
+.v16 .foot{color:#9a9384;position:absolute;left:6cqw;bottom:4.8cqw}
+
+/* 17 Minimal Outline */
+.v17{background:#fff;color:#111;padding:6.4cqw}
+.v17 .box{border:1px solid #d9dde2;border-radius:1.4cqw;padding:5cqw;flex:1;
+  display:flex;flex-direction:column;justify-content:center;gap:2.2cqw}
+.v17 .eyebrow{color:#9aa3ac}
+.v17 .h{font-weight:500;letter-spacing:-.035em}
+.v17 .sub{color:#6b7480;max-width:74%}
+
+/* 18 Bento */
+.v18{background:#0f1115;padding:4.4cqw;display:grid;grid-template-columns:1.55fr 1fr;
+  grid-template-rows:1fr 1fr;gap:2.2cqw;color:#fff}
+.v18 .t{background:#191d24;border-radius:2.2cqw;padding:3.6cqw;display:flex;flex-direction:column;justify-content:center;gap:1.4cqw}
+.v18 .t.span{grid-row:span 2}
+.v18 .t.hi{background:#2b6cff}
+.v18 .h{font-size:6.4cqw;font-weight:800;letter-spacing:-.035em}
+.v18 .eyebrow{color:#8b95a5;font-size:2.3cqw}
+.v18 .sub{font-size:2.5cqw;color:#98a2b3}
+.v18 .stat{font-size:8cqw;font-weight:800;letter-spacing:-.04em}
+.carousel .v18{grid-template-columns:1fr;grid-template-rows:1.5fr 1fr 1fr}
+.carousel .v18 .t.span{grid-row:auto}
+.carousel .v18 .h{font-size:9.4cqw}
+.carousel .v18 .eyebrow{font-size:3.6cqw}
+.carousel .v18 .sub{font-size:3.9cqw}
+.carousel .v18 .stat{font-size:11cqw}
+
+/* 19 Gradient Type */
+.v19{background:#f7f8fb;color:#101828;padding:6.4cqw;gap:2.3cqw}
+.v19 .eyebrow{color:#7b61ff}
+.v19 .h{font-weight:800;background:linear-gradient(96deg,#7b61ff,#ff5c8a 52%,#ff9f45);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.v19 .sub{color:#5a6472;max-width:76%}
+.v19 .foot{color:#a6adba;position:absolute;left:6.4cqw;bottom:5cqw}
+
+/* 20 Poster Type */
+.v20{background:#111;color:#fff;padding:5cqw;justify-content:space-between}
+.v20 .mega{font-size:13.6cqw;line-height:.88;font-weight:800;letter-spacing:-.055em;text-transform:uppercase}
+.v20 .mega em{font-style:normal;-webkit-text-stroke:.32cqw #fff;color:transparent}
+.v20 .rowtop{display:flex;justify-content:space-between;font-size:2.4cqw;letter-spacing:.16em;
+  text-transform:uppercase;color:#8a8a8a}
+.v20 .rowbot{display:flex;justify-content:space-between;font-size:2.4cqw;color:#8a8a8a}
+.carousel .v20 .mega{font-size:19cqw}
+.carousel .v20 .rowtop,.carousel .v20 .rowbot{font-size:3.7cqw}
+
+/* 21 Mono Light */
+.v21{background:#fafaf9;color:#1c1c1a;padding:6.2cqw;gap:2.2cqw;
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.v21 .lines{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(90deg,#00000008 1px,transparent 1px);background-size:6cqw 100%}
+.v21 .eyebrow{color:#0f766e}
+.v21 .h{font-weight:700;letter-spacing:-.035em}
+.v21 .sub{color:#6b6b66}
+.v21 .foot{color:#a3a39c;position:absolute;left:6.2cqw;bottom:4.8cqw}
+
+/* 22 Industrial */
+.v22{background:#111;color:#fff;padding:6cqw;gap:2.2cqw}
+.v22 .hazard{position:absolute;top:0;left:0;right:0;height:2.4cqw;
+  background:repeating-linear-gradient(45deg,#ffd400 0 3cqw,#111 3cqw 6cqw)}
+.v22 .eyebrow{background:#ffd400;color:#111;display:inline-block;padding:.6cqw 1.5cqw;align-self:flex-start;font-weight:700}
+.v22 .h{font-weight:800;text-transform:uppercase;letter-spacing:-.028em}
+.v22 .sub{color:#9a9a9a}
+.v22 .foot{color:#5a5a5a;position:absolute;left:6cqw;bottom:4.6cqw}
+
+/* 23 Organic */
+.v23{background:#fdf6f0;color:#3a2b26;padding:6.2cqw;gap:2.2cqw}
+.v23 .b1{position:absolute;width:40cqw;height:40cqw;right:-10cqw;top:-14cqw;border-radius:48% 52% 40% 60%;
+  background:linear-gradient(140deg,#ffd6a5,#ffb4a2)}
+.v23 .b2{position:absolute;width:26cqw;height:26cqw;left:-8cqw;bottom:-10cqw;border-radius:56% 44% 62% 38%;
+  background:linear-gradient(140deg,#bde0fe,#a2d2ff);opacity:.75}
+.v23 .in{position:relative;display:flex;flex-direction:column;gap:2.2cqw}
+.v23 .eyebrow{color:#c26b4a}
+.v23 .h{font-weight:700;letter-spacing:-.03em}
+.v23 .sub{color:#7a655c;max-width:74%}
+
+/* 24 Luxury Dark */
+.v24{background:#0d0c0a;color:#f0e9dc;padding:6.4cqw;gap:2.4cqw;font-family:Georgia,"Times New Roman",serif}
+.v24 .eyebrow{font-family:var(--shell);color:#c9a227;letter-spacing:.28em}
+.v24 .hair{height:1px;background:linear-gradient(90deg,#c9a227,transparent)}
+.v24 .h{font-weight:400;letter-spacing:-.015em}
+.v24 .sub{color:#948c7d}
+.v24 .foot{font-family:var(--shell);color:#5c564b;position:absolute;left:6.4cqw;bottom:5cqw}
+
+/* card-based looks must fill the taller 4:5 frame instead of floating inside it */
+.carousel .v4 .card,.carousel .v5 .glass,.carousel .v6 .card,
+.carousel .v13 .card,.carousel .v17 .box,.carousel .v23 .in{
+  flex:1;display:flex;flex-direction:column;justify-content:center}
+.carousel .v4 .eyebrow,.carousel .v22 .eyebrow{align-self:flex-start}
+.carousel .v8 .row{flex-direction:column;gap:1.4cqw}
+.carousel .v8 .n{font-size:30cqw}
+.carousel .v9{justify-content:center}
+.carousel .v9 .sub{margin-top:3cqw}
+
+
+.L{background:#0d1117;color:#e8edf3;padding:6cqw;display:flex;flex-direction:column;justify-content:center;
+   gap:2.2cqw;width:100%;height:100%;container-type:inline-size;position:relative;overflow:hidden;
+   font-family:var(--shell)}
+.L .eb{font-size:3cqw;letter-spacing:.18em;text-transform:uppercase;color:#5eead4;font-weight:600}
+.L .t{font-size:8.2cqw;line-height:1.04;font-weight:800;letter-spacing:-.035em}
+.L .t.sm{font-size:6cqw}
+.L .p{font-size:3.4cqw;color:#93a1b1;line-height:1.4}
+.L .ft{font-size:2.6cqw;color:#48566a;position:absolute;left:6cqw;bottom:4.4cqw;letter-spacing:.05em}
+.L .cols{display:flex;gap:3.4cqw}
+.L .cols>div{flex:1}
+.L .cap{font-size:3cqw;font-weight:700;margin-bottom:1cqw}
+.L .stat{font-size:19cqw;font-weight:800;letter-spacing:-.05em;line-height:.9;color:#5eead4}
+.L .li{display:flex;gap:2.2cqw;align-items:flex-start;font-size:3.4cqw;color:#c6d2de;margin-top:1.5cqw}
+.L .li b{color:#5eead4;font-variant-numeric:tabular-nums}
+.L .chip{display:inline-block;border:1px solid #2b3746;border-radius:4cqw;padding:.9cqw 2.4cqw;
+   font-size:2.7cqw;color:#93a1b1}
+.L .quote{font-size:6.4cqw;line-height:1.2;font-weight:600;letter-spacing:-.025em}
+.L .code{background:#0a0e14;border:1px solid #1f2937;border-radius:1.6cqw;padding:3.2cqw;
+   font-family:ui-monospace,Menlo,Consolas,monospace;font-size:2.9cqw;color:#9fe8c8;line-height:1.6}
+.L .bars{display:flex;align-items:flex-end;gap:2cqw;height:34cqw}
+.L .bars i{flex:1;background:#1f6f63;border-radius:1cqw 1cqw 0 0;display:block}
+.L .ph{background:#161d26;border:1px dashed #2b3746;border-radius:1.6cqw;flex:1;
+   display:flex;align-items:center;justify-content:center;color:#48566a;font-size:2.8cqw}
+.L .tl{display:flex;align-items:center;gap:0}
+.L .tl .dot{width:3cqw;height:3cqw;border-radius:50%;background:#5eead4;flex:none}
+.L .tl .ln{height:1px;background:#2b3746;flex:1}
+.L .split{display:flex;gap:3cqw;align-items:stretch}
+.L .split>div{flex:1;border:1px solid #22303f;border-radius:1.6cqw;padding:3cqw}
+.L .split .bad{border-color:#4c2230}.L .split .good{border-color:#1f5f4f}
+.L .big2{display:flex;gap:3cqw;align-items:baseline}
+.L.center{align-items:center;text-align:center}
+.L .divider{font-size:14cqw;font-weight:800;letter-spacing:-.05em;color:#1f2937}
+
+
+.C{background:#0b0b0f;color:#fff;padding:7cqw;display:flex;flex-direction:column;justify-content:center;
+   gap:3cqw;width:100%;height:100%;container-type:inline-size;position:relative;overflow:hidden;
+   font-family:var(--shell)}
+.C .eb{font-size:4.5cqw;letter-spacing:.16em;text-transform:uppercase;color:#ffb300;font-weight:600}
+.C .t{font-size:12.6cqw;line-height:1.04;font-weight:800;letter-spacing:-.035em}
+.C .t.sm{font-size:9.4cqw}
+.C .p{font-size:5.3cqw;color:#9a9aa5;line-height:1.4}
+.C::after{content:"@yourhandle";position:absolute;left:7cqw;bottom:5.5cqw;font-size:3.7cqw;
+   color:#3d3d47;letter-spacing:.06em}
+.C .stat{font-size:33cqw;font-weight:800;letter-spacing:-.05em;line-height:.88;color:#ffb300}
+.C .li{display:flex;gap:3cqw;font-size:5.5cqw;color:#d5d5dd;margin-top:2cqw;align-items:flex-start}
+.C .li b{color:#ffb300}
+.C .quote{font-size:10.2cqw;line-height:1.2;font-weight:700;letter-spacing:-.03em}
+.C .split{display:flex;flex-direction:column;gap:3cqw}
+.C .split>div{border:1px solid #23232e;border-radius:2.6cqw;padding:4cqw}
+.C .split .good{border-color:#4a3a00;background:#1a1500}
+.C .cap{font-size:4.2cqw;font-weight:700;margin-bottom:1.4cqw}
+.C .arrow{font-size:7cqw;color:#ffb300}
+.C .ph{background:#14141b;border:1px dashed #2b2b38;border-radius:2.6cqw;flex:1;display:flex;
+   align-items:center;justify-content:center;color:#4a4a55;font-size:4.2cqw;text-align:center;padding:3cqw}
+
+</style></head><body><div class="wrap">
+<nav class="bar"><b>Slide &amp; carousel catalogue</b><a href="#styles">Style directions</a><a href="#layouts">Slide layouts</a><a href="#carousels">Carousel formats</a><span class="count">24 styles · 16 layouts · 10 carousel formats</span></nav>
+<header class="top"><h1>Slide &amp; carousel catalogue</h1><p>Three catalogues in one page. First the look, then the structures a tutorial deck needs, then the frames a carousel is built from. Everything uses the same dummy content on purpose, so the only thing changing between one frame and the next is design.</p><div class="how"><b>How to use this</b>Pick numbers. “09, but warmer” is a perfectly good answer, and mixing is expected, for example the layout of 18 with the palette of 05. You are choosing a direction here, not a finished file. Once you pick, it gets rebuilt in your logo, colours and fonts, and the layouts and carousel frames below get generated in that style so every asset matches.</div></header>
+<h2 class="part" id="styles">Part one · Style directions</h2>
+<p class="partnote">Twenty-four looks, each shown twice: 16:9 for the tutorial slides and 4:5 for the Instagram carousels. The note under each one says where it works and where it does not, because half of these would be the wrong choice for your content and you should know which half.</p>
+<section class="style" id="s1"><div class="shead"><span class="num">01</span><h3>Bold Mono</h3></div><p class="note">Black canvas, heavy type, exactly one accent colour. Reads at any size and survives compression on mobile. The strongest option when the slide is a caption for you talking, not a document.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v1"><div class="eyebrow">Tutorial · 04</div><div class="h">Automate the boring <span class="accent">half</span></div><div class="sub">Three steps, one afternoon, no code.</div><div class="foot">@yourhandle</div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v1"><div class="eyebrow">01 / 07</div><div class="h">Automate the boring <span class="accent">half</span></div><div class="sub">Swipe →</div><div class="foot">@yourhandle</div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s2"><div class="shead"><span class="num">02</span><h3>Editorial Serif</h3></div><p class="note">Warm paper tone, serif headline, thin rules. Feels considered and premium rather than shouty. Good when the audience is professional and the topic is explanatory.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v2"><div class="eyebrow">Chapter Four</div><div class="h">Automate the boring half</div><div class="rule"></div><div class="sub">Three steps, one afternoon, no code.</div><div class="foot">yoursite.com</div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v2"><div class="eyebrow">One of seven</div><div class="h">Automate the boring half</div><div class="rule"></div><div class="sub">Swipe →</div><div class="foot">yoursite.com</div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s3"><div class="shead"><span class="num">03</span><h3>Terminal</h3></div><p class="note">Monospace on near-black with a window bar. Built for technical tutorials, and it cuts to a real screen recording without the viewer feeling a jump.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v3"><div class="bar"><i></i><i></i><i></i></div><div class="eyebrow">$ step 04</div><div class="h">Automate the <em>boring</em> half</div><div class="sub">// three steps, one afternoon, no code</div><div class="foot">~/tutorials</div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v3"><div class="bar"><i></i><i></i><i></i></div><div class="eyebrow">$ 01 / 07</div><div class="h">Automate the <em>boring</em> half</div><div class="sub">// swipe</div><div class="foot">~/tutorials</div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s4"><div class="shead"><span class="num">04</span><h3>Neo-Brutalist</h3></div><p class="note">Flat bright ground, thick black outlines, hard offset shadow. Loud on purpose and very hard to scroll past. Better for carousels than for long decks.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v4"><div class="card"><div class="eyebrow">Tutorial · 04</div><div class="h">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div></div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v4"><div class="card"><div class="eyebrow">01 / 07</div><div class="h">Automate the boring half</div><div class="sub">Swipe →</div></div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s5"><div class="shead"><span class="num">05</span><h3>Gradient Glass</h3></div><p class="note">Deep gradient with a frosted panel over it. The current default look for software and AI content. Polished, though it dates faster than the flatter options here.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v5"><div class="orb"></div><div class="glass"><div class="eyebrow">Tutorial · 04</div><div class="h">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div></div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v5"><div class="orb"></div><div class="glass"><div class="eyebrow">01 / 07</div><div class="h">Automate the boring half</div><div class="sub">Swipe →</div></div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s6"><div class="shead"><span class="num">06</span><h3>Soft Cards</h3></div><p class="note">Light ground, rounded white card, muted green accent. Calm and friendly, and the easiest of the set to sit with for a long video.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v6"><div class="card"><div class="eyebrow">Tutorial · 04</div><div class="h">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div></div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v6"><div class="card"><div class="eyebrow">01 / 07</div><div class="h">Automate the boring half</div><div class="sub">Swipe →</div></div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s7"><div class="shead"><span class="num">07</span><h3>Split Block</h3></div><p class="note">A solid colour panel carrying the step number, content on white beside it. The most systematic option: swap the number, nothing else moves. Fastest to produce at volume.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v7"><div class="left"><div class="eyebrow">Step</div><div class="big">04</div><div class="foot">of 07</div></div><div class="right"><div class="h">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div></div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v7"><div class="left"><div class="eyebrow">Step</div><div class="big">04</div><div class="foot">of 07</div></div><div class="right"><div class="h">Automate the boring half</div><div class="sub">Swipe →</div></div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s8"><div class="shead"><span class="num">08</span><h3>Numbered Grid</h3></div><p class="note">Oversized numeral on a dark ground with a faint baseline grid. Built for step-by-step content where the viewer needs to know exactly where they are.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v8"><div class="grid"></div><div class="row"><div class="n">04</div><div><div class="h">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div></div></div><div class="foot">04 / 07</div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v8"><div class="grid"></div><div class="row"><div class="n">04</div><div><div class="h">Automate the boring half</div><div class="sub">Swipe →</div></div></div><div class="foot">04 / 07</div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s9"><div class="shead"><span class="num">09</span><h3>Swiss</h3></div><p class="note">Red rule, flush-left grid, tight tracking, nothing decorative. The classic information-design look. Ages extremely well and never looks like a template.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v9"><div class="topline"></div><div class="eyebrow">Tutorial · 04</div><div class="h">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div><div class="foot">@yourhandle</div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v9"><div class="topline"></div><div class="eyebrow">01 / 07</div><div class="h">Automate the boring half</div><div class="sub">Swipe →</div><div class="foot">@yourhandle</div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s10"><div class="shead"><span class="num">10</span><h3>Blueprint</h3></div><p class="note">Technical drawing language: navy ground, fine cyan grid, register marks. Signals engineering without going full terminal.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v10"><div class="net"></div><div class="cross"></div><div class="eyebrow">Tutorial · 04</div><div class="h ">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div><div class="foot">@yourhandle</div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v10"><div class="net"></div><div class="cross"></div><div class="eyebrow">01 / 07</div><div class="h ">Automate the boring half</div><div class="sub">Swipe →</div><div class="foot">@yourhandle</div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s11"><div class="shead"><span class="num">11</span><h3>Magazine</h3></div><p class="note">Full-bleed colour, masthead across the top, headline anchored to the bottom. Editorial and confident. Works beautifully as a carousel cover.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v11"><div class="mast"><b>Fieldnotes</b><span>Issue 04</span></div><div class="h">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v11"><div class="mast"><b>Fieldnotes</b><span>Issue 04</span></div><div class="h">Automate the boring half</div><div class="sub">Swipe →</div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s12"><div class="shead"><span class="num">12</span><h3>Duotone</h3></div><p class="note">Two saturated colours bleeding into a dark ground. High energy, very recognisable in a feed, and cheap to keep consistent because it is only two hues.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v12"><div class="blob"></div><div class="in"><div class="eyebrow">Tutorial · 04</div><div class="h">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div></div><div class="foot">@yourhandle</div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v12"><div class="blob"></div><div class="in"><div class="eyebrow">01 / 07</div><div class="h">Automate the boring half</div><div class="sub">Swipe →</div></div><div class="foot">@yourhandle</div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s13"><div class="shead"><span class="num">13</span><h3>Paper Note</h3></div><p class="note">Off-white stock, taped card, italic serif accent. Warm and human. Good for personal or teaching content where polish would feel cold.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v13"><div class="tape"></div><div class="card"><div class="eyebrow">Tutorial · 04</div><div class="h">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div></div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v13"><div class="tape"></div><div class="card"><div class="eyebrow">01 / 07</div><div class="h">Automate the boring half</div><div class="sub">Swipe →</div></div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s14"><div class="shead"><span class="num">14</span><h3>Dark Neon</h3></div><p class="note">Near-black with one glowing accent. Modern and a little cinematic. Best in short bursts; a whole deck of it gets tiring.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v14"><div class="glow"></div><div class="eyebrow">Tutorial · 04</div><div class="h">Automate the boring <span>half</span></div><div class="sub">Three steps, one afternoon, no code.</div><div class="foot">@yourhandle</div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v14"><div class="glow"></div><div class="eyebrow">01 / 07</div><div class="h">Automate the boring <span>half</span></div><div class="sub">Swipe →</div><div class="foot">@yourhandle</div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s15"><div class="shead"><span class="num">15</span><h3>Corporate Clean</h3></div><p class="note">Navy on white, one accent bar, generous spacing. The safe choice for client-facing or B2B material where nobody should notice the design.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v15"><div class="accentbar"></div><div class="eyebrow">Tutorial · 04</div><div class="h">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div><div class="foot">@yourhandle</div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v15"><div class="accentbar"></div><div class="eyebrow">01 / 07</div><div class="h">Automate the boring half</div><div class="sub">Swipe →</div><div class="foot">@yourhandle</div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s16"><div class="shead"><span class="num">16</span><h3>Retro Print</h3></div><p class="note">Cream stock, halftone dot field, condensed caps in burnt red. Nostalgic without being a costume, and it stands out in a feed of blue-grey software content.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v16"><div class="dotfield"></div><div class="eyebrow">Tutorial · 04</div><div class="h ">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div><div class="foot">@yourhandle</div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v16"><div class="dotfield"></div><div class="eyebrow">01 / 07</div><div class="h ">Automate the boring half</div><div class="sub">Swipe →</div><div class="foot">@yourhandle</div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s17"><div class="shead"><span class="num">17</span><h3>Minimal Outline</h3></div><p class="note">White, one hairline box, light weight type, a lot of air. Quiet and expensive-looking. Demands short copy, which is usually a good constraint.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v17"><div class="box"><div class="eyebrow">Tutorial · 04</div><div class="h">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div></div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v17"><div class="box"><div class="eyebrow">01 / 07</div><div class="h">Automate the boring half</div><div class="sub">Swipe →</div></div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s18"><div class="shead"><span class="num">18</span><h3>Bento</h3></div><p class="note">Modular tiles at different sizes, one highlighted. Lets a single frame carry a headline, a number and a supporting line without feeling crowded.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v18"><div class="t span"><div class="eyebrow">Tutorial 04</div><div class="h">Automate the boring half</div><div class="sub">Three steps, one afternoon.</div></div><div class="t hi"><div class="stat">3×</div><div class="sub">faster setup</div></div><div class="t"><div class="eyebrow">No code</div><div class="sub">Works with what you already use.</div></div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v18"><div class="t span"><div class="eyebrow">Tutorial 04</div><div class="h">Automate the boring half</div><div class="sub">Three steps, one afternoon.</div></div><div class="t hi"><div class="stat">3×</div><div class="sub">faster setup</div></div><div class="t"><div class="eyebrow">No code</div><div class="sub">Works with what you already use.</div></div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s19"><div class="shead"><span class="num">19</span><h3>Gradient Type</h3></div><p class="note">Light background, colour living inside the letterforms instead of behind them. Clean and current, and it keeps the frame bright for daytime feeds.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v19"><div class="eyebrow">Tutorial · 04</div><div class="h ">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div><div class="foot">@yourhandle</div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v19"><div class="eyebrow">01 / 07</div><div class="h ">Automate the boring half</div><div class="sub">Swipe →</div><div class="foot">@yourhandle</div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s20"><div class="shead"><span class="num">20</span><h3>Poster Type</h3></div><p class="note">The type is the image. Fills the frame edge to edge with one outlined line for rhythm. Maximum stopping power, minimum content.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v20"><div class="rowtop"><span>Tutorial 04</span><span>2026</span></div><div class="mega">Automate<br><em>the boring</em><br>half</div><div class="rowbot"><span>@yourhandle</span><span>07 parts</span></div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v20"><div class="rowtop"><span>Tutorial 04</span><span>2026</span></div><div class="mega">Automate<br><em>the boring</em><br>half</div><div class="rowbot"><span>@yourhandle</span><span>07 parts</span></div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s21"><div class="shead"><span class="num">21</span><h3>Mono Light</h3></div><p class="note">Monospace on near-white with faint column rules. Technical but bright, which suits documentation-style tutorials better than a dark terminal.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v21"><div class="lines"></div><div class="eyebrow">Tutorial · 04</div><div class="h ">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div><div class="foot">@yourhandle</div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v21"><div class="lines"></div><div class="eyebrow">01 / 07</div><div class="h ">Automate the boring half</div><div class="sub">Swipe →</div><div class="foot">@yourhandle</div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s22"><div class="shead"><span class="num">22</span><h3>Industrial</h3></div><p class="note">Hazard stripe, yellow tag, uppercase. Direct and utilitarian. Strong for warnings, mistakes and do-not-do content.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v22"><div class="hazard"></div><div class="eyebrow">Step 04</div><div class="h">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div><div class="foot">@yourhandle</div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v22"><div class="hazard"></div><div class="eyebrow">1 / 7</div><div class="h">Automate the boring half</div><div class="sub">Swipe →</div><div class="foot">@yourhandle</div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s23"><div class="shead"><span class="num">23</span><h3>Organic</h3></div><p class="note">Soft blob shapes in peach and blue on warm off-white. Approachable and non-technical. The friendliest option for beginner audiences.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v23"><div class="b1"></div><div class="b2"></div><div class="in"><div class="eyebrow">Tutorial · 04</div><div class="h">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div></div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v23"><div class="b1"></div><div class="b2"></div><div class="in"><div class="eyebrow">01 / 07</div><div class="h">Automate the boring half</div><div class="sub">Swipe →</div></div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<section class="style" id="s24"><div class="shead"><span class="num">24</span><h3>Luxury Dark</h3></div><p class="note">Black, gold hairline, light serif. Restrained and high-end. Suits premium offers and anything where price is part of the message.</p><div class="pair"><figure><div class="frame slide"><div class="canvas v24"><div class="eyebrow">Tutorial · 04</div><div class="hair"></div><div class="h">Automate the boring half</div><div class="sub">Three steps, one afternoon, no code.</div><div class="foot">@yourhandle</div></div></div><figcaption>16:9 slide</figcaption></figure><figure><div class="frame carousel"><div class="canvas v24"><div class="eyebrow">01 / 07</div><div class="hair"></div><div class="h">Automate the boring half</div><div class="sub">Swipe →</div><div class="foot">@yourhandle</div></div></div><figcaption>4:5 carousel</figcaption></figure></div></section>
+<h2 class="part" id="layouts">Part two · Slide layouts</h2>
+<p class="partnote">A style is only half of it. This is the set of structures a tutorial series actually needs, shown here in one neutral style so you are judging the structure and not the colour. A real brand template ships twenty to forty of these; sixteen covers everything a tutorial channel does week to week.</p>
+<div class="grid3">
+<div class="item"><div class="frame slide"><div class="L"><div class="eb">Tutorial 04</div><div class="t">Automate the boring half</div><div class="p">Three steps, one afternoon, no code.</div></div></div><h4>01 · Title / cover</h4><p>Opens the video or the deck.</p></div>
+<div class="item"><div class="frame slide"><div class="L"><div class="eb">What we cover</div><div class="li"><b>01</b><span>Where the time actually goes</span></div><div class="li"><b>02</b><span>The one tool that replaces four</span></div><div class="li"><b>03</b><span>Wiring it up in twenty minutes</span></div><div class="li"><b>04</b><span>What to do when it breaks</span></div></div></div><h4>02 · Agenda</h4><p>Sets expectations in the first ten seconds.</p></div>
+<div class="item"><div class="frame slide"><div class="L"><div class="divider">02</div><div class="t sm">Setting it up</div></div></div><h4>03 · Section divider</h4><p>A breath between chapters.</p></div>
+<div class="item"><div class="frame slide"><div class="L"><div class="t">Most of your week is three tasks on repeat.</div></div></div><h4>04 · Single statement</h4><p>One idea, nothing else on screen.</p></div>
+<div class="item"><div class="frame slide"><div class="L"><div class="eb">Why it works</div><div class="cols"><div><div class="cap">The problem</div><div class="p">Four tools, none of them talking to each other.</div></div><div><div class="cap">The fix</div><div class="p">One trigger, one action, one place to look when it fails.</div></div></div></div></div><h4>05 · Two column</h4><p>Claim on the left, detail on the right.</p></div>
+<div class="item"><div class="frame slide"><div class="L"><div class="eb">What you get</div><div class="cols"><div><div class="cap">Faster</div><div class="p">Twenty minutes instead of a morning.</div></div><div><div class="cap">Cheaper</div><div class="p">No new subscription.</div></div><div><div class="cap">Yours</div><div class="p">Editable after I hand it over.</div></div></div></div></div><h4>06 · Three features</h4><p>Scannable, good for summaries.</p></div>
+<div class="item"><div class="frame slide"><div class="L"><div class="stat">83%</div><div class="p">of the steps in that workflow never needed a human.</div></div></div><h4>07 · Big stat</h4><p>One number does the persuading.</p></div>
+<div class="item"><div class="frame slide"><div class="L"><div class="eb">The build</div><div class="li"><b>1</b><span>Catch the trigger</span></div><div class="li"><b>2</b><span>Clean the data</span></div><div class="li"><b>3</b><span>Send it somewhere useful</span></div></div></div><h4>08 · Numbered steps</h4><p>The backbone of any tutorial.</p></div>
+<div class="item"><div class="frame slide"><div class="L"><div class="eb">Before you start</div><div class="li"><b>✓</b><span>An account with API access</span></div><div class="li"><b>✓</b><span>Somewhere to store the output</span></div><div class="li"><b>✓</b><span>Twenty spare minutes</span></div></div></div><h4>09 · Checklist</h4><p>Good for a recap frame.</p></div>
+<div class="item"><div class="frame slide"><div class="L"><div class="eb">Before / after</div><div class="split"><div class="bad"><div class="cap">Manual</div><div class="p">40 min a day, and it breaks when you are away.</div></div><div class="good"><div class="cap">Automated</div><div class="p">Runs at 7am whether you are there or not.</div></div></div></div></div><h4>10 · Comparison</h4><p>Before and after, side by side.</p></div>
+<div class="item"><div class="frame slide"><div class="L"><div class="quote">“I stopped doing it by hand in week one.”</div><div class="p">— a real person, once you have one</div></div></div><h4>11 · Quote</h4><p>Testimonial or a line worth landing on.</p></div>
+<div class="item"><div class="frame slide"><div class="L"><div class="eb">The trigger</div><div class="code">on new_row(sheet):<br>&nbsp;&nbsp;clean(row)<br>&nbsp;&nbsp;send(row, to="crm")</div></div></div><h4>12 · Code</h4><p>Shows the actual thing, not a description of it.</p></div>
+<div class="item"><div class="frame slide"><div class="L"><div class="eb">Time spent per week</div><div class="bars"><i style="height:82%"></i><i style="height:64%"></i><i style="height:46%"></i><i style="height:28%"></i><i style="height:14%"></i></div><div class="p">Weeks one to five after switching.</div></div></div><h4>13 · Chart</h4><p>A shape, not a spreadsheet.</p></div>
+<div class="item"><div class="frame slide"><div class="L"><div class="eb">What you should see</div><div class="ph">your screen recording sits here</div></div></div><h4>14 · Screenshot frame</h4><p>Where your capture drops in.</p></div>
+<div class="item"><div class="frame slide"><div class="L"><div class="eb">Rollout</div><div class="tl"><div class="dot"></div><div class="ln"></div><div class="dot"></div><div class="ln"></div><div class="dot"></div><div class="ln"></div><div class="dot"></div></div><div class="cols"><div class="p">Day 1<br>Map it</div><div class="p">Day 2<br>Build it</div><div class="p">Day 5<br>Test it</div><div class="p">Day 7<br>Hand over</div></div></div></div><h4>15 · Timeline</h4><p>Sequence over time.</p></div>
+<div class="item"><div class="frame slide"><div class="L"><div class="eb">Next</div><div class="t sm">Full walkthrough in the description</div><div class="p"><span class="chip">Subscribe</span> <span class="chip">@yourhandle</span></div></div></div><h4>16 · End card</h4><p>The ask, and where to go next.</p></div>
+</div>
+<h2 class="part" id="carousels">Part three · Carousel formats</h2>
+<p class="partnote">A carousel is a sequence, not a set of posters. These are the ten frame types that sequence is built from, in the order they usually appear. Pick the ones you want and they become a reusable set you fill in each week.</p>
+<div class="grid5">
+<div class="item"><div class="frame carousel"><div class="C"><div class="eb">01 / 07</div><div class="t">You are doing this by hand for no reason</div><div class="arrow">→</div></div></div><h4>01 · Cover / hook</h4><p>Frame one has one job: stop the scroll.</p></div>
+<div class="item"><div class="frame carousel"><div class="C"><div class="eb">The problem</div><div class="t sm">Four tools. None of them talk to each other.</div><div class="p">So you become the integration.</div></div></div><h4>02 · Problem</h4><p>Name the pain before the fix.</p></div>
+<div class="item"><div class="frame carousel"><div class="C"><div class="eb">Step 03</div><div class="t sm">Clean the data before it moves</div><div class="p">Ninety percent of broken automations are bad input, not bad logic.</div></div></div><h4>03 · Numbered tip</h4><p>The workhorse frame of any carousel.</p></div>
+<div class="item"><div class="frame carousel"><div class="C"><div class="stat">40</div><div class="p">minutes a day, gone, every day, forever.</div></div></div><h4>04 · Big stat</h4><p>One number, nothing competing with it.</p></div>
+<div class="item"><div class="frame carousel"><div class="C"><div class="eb">What to automate first</div><div class="li"><b>1</b><span>Anything you do daily</span></div><div class="li"><b>2</b><span>Anything you copy and paste</span></div><div class="li"><b>3</b><span>Anything you forget</span></div></div></div><h4>05 · List</h4><p>Three to five items, never more.</p></div>
+<div class="item"><div class="frame carousel"><div class="C"><div class="eb">Before / after</div><div class="split"><div><div class="cap">Before</div><div class="p">Manual, daily, fragile.</div></div><div class="good"><div class="cap">After</div><div class="p">Runs at 7am without you.</div></div></div></div></div><h4>06 · Before / after</h4><p>The most shareable frame there is.</p></div>
+<div class="item"><div class="frame carousel"><div class="C"><div class="quote">“I stopped doing it by hand in week one.”</div><div class="p">— once you have a real one</div></div></div><h4>07 · Quote</h4><p>Breaks the rhythm halfway through.</p></div>
+<div class="item"><div class="frame carousel"><div class="C"><div class="eb">The build</div><div class="ph">your screenshot sits here</div></div></div><h4>08 · Screenshot</h4><p>Proof that the thing exists.</p></div>
+<div class="item"><div class="frame carousel"><div class="C"><div class="eb">Recap</div><div class="li"><b>✓</b><span>Catch the trigger</span></div><div class="li"><b>✓</b><span>Clean the data</span></div><div class="li"><b>✓</b><span>Send it somewhere useful</span></div></div></div><h4>09 · Recap</h4><p>The save-worthy frame.</p></div>
+<div class="item"><div class="frame carousel"><div class="C"><div class="eb">07 / 07</div><div class="t sm">Save this for the next time you open that spreadsheet</div><div class="p">Follow for the full build.</div></div></div><h4>10 · CTA / follow</h4><p>Last frame asks for exactly one thing.</p></div>
+</div>
+<footer class="end">Every frame on this page is drawn in code rather than exported from a design tool, which is the point: <strong>the direction you choose gets rebuilt in your brand and stays editable afterwards.</strong> Colour, type and spacing live in one place, so adding a logo or changing an accent updates every asset at once instead of one file at a time. That is what keeps a hundred slides looking like they came from the same studio.</footer>
+</div></body></html>
